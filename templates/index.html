@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroSmart | Plant Water Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HydroSmart</h1>
+            <p class="subtitle">AI-Powered Plant Water Requirement Predictor</p>
+        </header>
+
+        <form id="prediction-form">
+            <div class="form-group">
+                <label for="crop_type">Crop Type</label>
+                <select id="crop_type" required>
+                    {% for crop in crops %}
+                    <option value="{{ crop }}">{{ crop }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="soil_type">Soil Type</label>
+                <select id="soil_type" required>
+                    {% for soil in soils %}
+                    <option value="{{ soil }}">{{ soil }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="region">Region</label>
+                <select id="region" required>
+                    {% for region in regions %}
+                    <option value="{{ region }}">{{ region }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="temperature">Temperature Range (°C)</label>
+                <select id="temperature" required>
+                    {% for temp in temps %}
+                    <option value="{{ temp }}">{{ temp }}°C</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="weather">Weather Condition</label>
+                <select id="weather" required>
+                    {% for weather in weathers %}
+                    <option value="{{ weather }}">{{ weather }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Calculate Water Needs</button>
+        </form>
+
+        <div id="result-card" class="result-card">
+            <p>Estimated Water Requirement</p>
+            <span id="result-value" class="result-value">--</span>
+            <span class="result-unit">mm / day</span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

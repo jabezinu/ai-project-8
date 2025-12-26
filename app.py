@@ -3,6 +3,7 @@ import joblib
 import pandas as pd
 import numpy as np
 import os
+import json
 
 app = Flask(__name__)
 
@@ -14,6 +15,17 @@ models = {
 encoders = joblib.load('encoders.pkl')
 feature_names = joblib.load('feature_names.pkl')
 
+# Load metrics
+if os.path.exists('model_metrics.json'):
+    with open('model_metrics.json', 'r') as f:
+        metrics = json.load(f)
+else:
+    # Fallback if file doesn't exist
+    metrics = {
+        'linear_regression': {'r2': 0.3328, 'mae': 3.4075, 'rmse': 4.1844},
+        'random_forest': {'r2': 0.9977, 'mae': 0.1924, 'rmse': 0.2468}
+    }
+
 @app.route('/')
 def index():
     dropdowns = {
@@ -23,10 +35,20 @@ def index():
         'weathers': encoders['WEATHER CONDITION'].classes_.tolist(),
         'temps': ['10-20', '20-30', '30-40', '40-50']
     }
-    # These scores were calculated during training
+    
     model_info = {
-        'linear_regression': {'name': 'Linear Regression', 'r2': 0.3328},
-        'random_forest': {'name': 'Random Forest', 'r2': 0.9977}
+        'linear_regression': {
+            'name': 'Linear Regression', 
+            'r2': f"{metrics['linear_regression']['r2']:.4f}",
+            'mae': f"{metrics['linear_regression']['mae']:.4f}",
+            'rmse': f"{metrics['linear_regression']['rmse']:.4f}"
+        },
+        'random_forest': {
+            'name': 'Random Forest', 
+            'r2': f"{metrics['random_forest']['r2']:.4f}",
+            'mae': f"{metrics['random_forest']['mae']:.4f}",
+            'rmse': f"{metrics['random_forest']['rmse']:.4f}"
+        }
     }
     return render_template('index.html', model_info=model_info, **dropdowns)
 

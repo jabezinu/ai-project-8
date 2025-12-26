@@ -1,6 +1,9 @@
 document.getElementById('model_type').addEventListener('change', (e) => {
     const model = e.target.value;
-    document.getElementById('model-r2').innerText = MODEL_METRICS[model].r2.toFixed(4);
+    const metrics = MODEL_METRICS[model];
+    document.getElementById('model-r2').innerText = metrics.r2;
+    document.getElementById('model-mae').innerText = metrics.mae;
+    document.getElementById('model-rmse').innerText = metrics.rmse;
 });
 
 document.getElementById('prediction-form').addEventListener('submit', async (e) => {

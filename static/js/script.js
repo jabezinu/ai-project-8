@@ -1,24 +1,30 @@
+document.getElementById('model_type').addEventListener('change', (e) => {
+    const model = e.target.value;
+    document.getElementById('model-r2').innerText = MODEL_METRICS[model].r2.toFixed(4);
+});
+
 document.getElementById('prediction-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     const form = e.target;
     const btn = form.querySelector('button');
     const resultCard = document.getElementById('result-card');
     const resultValue = document.getElementById('result-value');
-    
+
     // Show loading state
     const originalBtnText = btn.innerHTML;
     btn.innerHTML = '<span class="loading-spinner"></span>Predicting...';
     btn.disabled = true;
-    
+
     const formData = {
+        'model_type': document.getElementById('model_type').value,
         'CROP TYPE': document.getElementById('crop_type').value,
         'SOIL TYPE': document.getElementById('soil_type').value,
         'REGION': document.getElementById('region').value,
         'TEMPERATURE': document.getElementById('temperature').value,
         'WEATHER CONDITION': document.getElementById('weather').value
     };
-    
+
     try {
         const response = await fetch('/predict', {
             method: 'POST',
@@ -27,11 +33,12 @@ document.getElementById('prediction-form').addEventListener('submit', async (e) 
             },
             body: JSON.stringify(formData)
         });
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
             resultValue.innerText = data.prediction;
+            document.getElementById('algo-used').innerText = `Algorithm: ${data.model_used}`;
             resultCard.style.display = 'block';
             resultCard.scrollIntoView({ behavior: 'smooth' });
         } else {

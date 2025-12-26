@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -17,6 +19,22 @@
         </header>
 
         <form id="prediction-form">
+            <div class="form-group">
+                <label for="model_type">Algorithm</label>
+                <select id="model_type" required>
+                    <option value="random_forest">Random Forest (High Accuracy)</option>
+                    <option value="linear_regression">Linear Regression (Baseline)</option>
+                </select>
+                <div id="accuracy-display"
+                    style="font-size: 0.75rem; margin-top: 5px; color: var(--primary-dark); font-weight: 500;">
+                    Model Accuracy (R²): <span id="model-r2">0.9977</span>
+                </div>
+            </div>
+
+            <script>
+                const MODEL_METRICS = {{ model_info | tojson | safe }};
+            </script>
+
             <div class="form-group">
                 <label for="crop_type">Crop Type</label>
                 <select id="crop_type" required>
@@ -66,12 +84,20 @@
         </form>
 
         <div id="result-card" class="result-card">
+            <p id="algo-used"
+                style="font-size: 0.8rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 5px;"></p>
             <p>Estimated Water Requirement</p>
             <span id="result-value" class="result-value">--</span>
             <span class="result-unit">mm / day</span>
+            <div
+                style="margin-top: 15px; font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 10px;">
+                💡 1 mm = 1 Liter per m². <br>
+                For a single plant (e.g. 0.1 m²), multiply by 100 to get <strong>ml</strong>.
+            </div>
         </div>
     </div>
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
+
 </html>

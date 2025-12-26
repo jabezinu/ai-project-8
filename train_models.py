@@ -52,19 +52,10 @@ rf_r2 = r2_score(y_test, rf_pred)
 print(f"Linear Regression R2 Score: {lr_r2:.4f}")
 print(f"Random Forest R2 Score: {rf_r2:.4f}")
 
-# Select and save best model
-if rf_r2 > lr_r2:
-    best_model = rf_model
-    model_name = "Random Forest"
-else:
-    best_model = lr_model
-    model_name = "Linear Regression"
-
-print(f"Selected Model: {model_name}")
-
-# Save model and encoders
-joblib.dump(best_model, 'best_model.pkl')
+# Save models and metadata
+joblib.dump(lr_model, 'lr_model.pkl')
+joblib.dump(rf_model, 'rf_model.pkl')
 joblib.dump(encoders, 'encoders.pkl')
 joblib.dump(X.columns.tolist(), 'feature_names.pkl')
 
-print("Model and metadata saved successfully.")
+print("Models and metadata saved successfully.")
